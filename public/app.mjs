@@ -1,9 +1,9 @@
-import { catalog } from './catalog.mjs';
+import { catalog, starterIds } from './catalog.mjs';
 import { evaluate } from './evaluation.mjs';
 import { createRecommender } from './recommender.mjs';
 
 const storageKey = 'what-to-play-next:feedback:v1';
-const initialIds = ['s1', 'p1', 'a1', 'r1'];
+const starterGames = starterIds.map(id => catalog.find(game => game.id === id));
 const recommender = createRecommender(catalog);
 const seed = document.querySelector('#seed');
 const results = document.querySelector('#results');
@@ -108,7 +108,7 @@ function render() {
     ? `${likes} понравилось · ${dislikes} не понравилось · ${seen} без оценки`
     : 'Пока нет оценок';
   reset.disabled = votes.length === 0;
-  seed.replaceChildren(...initialIds.map(id => starterCard(catalog.find(game => game.id === id))));
+  seed.replaceChildren(...starterGames.map(starterCard));
 
   const hasRatings = likes + dislikes > 0;
   const rankingNote = hasRatings && mode === 'personal'

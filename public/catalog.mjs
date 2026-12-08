@@ -28,3 +28,5 @@ const rows = [
 export const catalog = rows.map(([id, title, genre, description, popularity]) => ({
   id, title, genres: [genre], description, popularity,
 }));
+
+export const starterIds = ['s1', 'p1', 'a1', 'r1'];
